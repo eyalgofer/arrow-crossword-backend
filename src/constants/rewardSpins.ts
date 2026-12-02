@@ -1,7 +1,7 @@
 /**
  * One rewarded spin a day.
  * Slice order is clockwise from 12 o'clock and matches the wheel the app draws.
- * Most slices are 50–300; one slice is 500.
+ * Slices are 50, 100, 200, or 300.
  */
 export const REWARD_SPIN_WHEEL_FACE = [
   50, 200, 50, 100, 200, 50, 100, 50, 300, 100, 50, 100,

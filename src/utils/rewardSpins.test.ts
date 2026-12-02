@@ -18,13 +18,13 @@ import {
 describe('reward spin wheel', () => {
   it('matches the 12-slice face, mostly 50 to 300', () => {
     assert.deepEqual([...REWARD_SPIN_WHEEL_FACE], [
-      50, 100, 100, 50, 200, 200, 500, 50, 100, 100, 200, 300,
+      50, 200, 50, 100, 200, 50, 100, 50, 300, 100, 50, 100,
     ]);
   });
 
   it('picks amount from the chosen slice only', () => {
     const picked = pickRewardSpinSlice(REWARD_SPIN_WHEEL_FACE, () => 10);
-    assert.deepEqual(picked, { sliceIndex: 10, amount: 200 });
+    assert.deepEqual(picked, { sliceIndex: 10, amount: 50 });
   });
 
   it('allows one claimed spin per day', () => {

@@ -8,7 +8,7 @@ function isPurpose(value: unknown): value is AdGrantPurpose {
 }
 
 /**
- * Credit the shortfall for one hint, hive word, or match stake after a rewarded ad.
+ * Credit a hint video, or the shortfall for one hive word or match stake, after a rewarded ad.
  * The client does not choose the amount.
  */
 export async function grantAdCoins(args: {

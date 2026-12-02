@@ -3,9 +3,9 @@ import { describe, it } from 'node:test';
 import { AD_GRANT_DAILY_LIMITS, adTopUp, isAdGrantDailyLimited } from '../constants/adGrants';
 
 describe('rewarded ad top-up', () => {
-  it('covers exactly the shortfall for a word hint', () => {
-    assert.deepEqual(adTopUp({ purpose: 'hint', coins: 0 }), { ok: true, grant: 25, target: 25 });
-    assert.deepEqual(adTopUp({ purpose: 'hint', coins: 20 }), { ok: true, grant: 5, target: 25 });
+  it('pays a flat hint-video grant while a word hint is still unaffordable', () => {
+    assert.deepEqual(adTopUp({ purpose: 'hint', coins: 0 }), { ok: true, grant: 100, target: 25 });
+    assert.deepEqual(adTopUp({ purpose: 'hint', coins: 20 }), { ok: true, grant: 100, target: 25 });
     assert.deepEqual(adTopUp({ purpose: 'hint', coins: 25 }), { ok: false, code: 'already_covered' });
   });
 
