@@ -61,6 +61,14 @@
         {
           "name": "SLACK_WEBHOOK_URL",
           "valueFrom": "arn:aws:secretsmanager:eu-north-1:211888002768:secret:arrow-crossword/slack-webhook-url-0tpwZG"
+        },
+        {
+          "name": "REVENUECAT_SECRET_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:eu-north-1:211888002768:secret:arrow-crossword/revenuecat-secret-api-key-fak0U1"
+        },
+        {
+          "name": "REVENUECAT_WEBHOOK_AUTHORIZATION",
+          "valueFrom": "arn:aws:secretsmanager:eu-north-1:211888002768:secret:arrow-crossword/revenuecat-webhook-authorization-Iz9Plq"
         }
       ],
       "logConfiguration": {
