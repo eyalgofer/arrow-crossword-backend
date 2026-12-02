@@ -14,6 +14,8 @@ export interface IRewardSpin extends Document {
   status: RewardSpinStatus;
   expiresAt: Date;
   claimedAt?: Date | null;
+  /** Israel date (YYYY-MM-DD) this spin paid. One paid spin per user per day. */
+  claimDay?: string | null;
   discardedAt?: Date | null;
   createdAt: Date;
   updatedAt: Date;
@@ -30,7 +32,7 @@ const rewardSpinSchema = new Schema<IRewardSpin>(
     amount: {
       type: Number,
       required: true,
-      enum: [...REWARD_SPIN_WHEEL_FACE],
+      enum: [...new Set(REWARD_SPIN_WHEEL_FACE)],
     },
     sliceIndex: {
       type: Number,
@@ -53,6 +55,10 @@ const rewardSpinSchema = new Schema<IRewardSpin>(
       type: Date,
       default: null,
     },
+    claimDay: {
+      type: String,
+      default: null,
+    },
     discardedAt: {
       type: Date,
       default: null,
@@ -62,6 +68,10 @@ const rewardSpinSchema = new Schema<IRewardSpin>(
 );
 
 rewardSpinSchema.index({ userId: 1, createdAt: -1 });
+rewardSpinSchema.index(
+  { userId: 1, claimDay: 1 },
+  { unique: true, partialFilterExpression: { claimDay: { $type: 'string' } } }
+);
 rewardSpinSchema.index(
   { userId: 1, status: 1 },
   { partialFilterExpression: { status: RewardSpinStatus.PENDING } }

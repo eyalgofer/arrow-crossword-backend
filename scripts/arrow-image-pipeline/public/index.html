@@ -36,7 +36,7 @@
 <body>
 <header>
   <h1>Arrow Image Clue Approval</h1>
-  <p class="sub">Israeli people who are not uploaded yet. Cards load as you scroll. Each card is the square crop that will be uploaded. An orange badge means no face was found — skip that photo.</p>
+  <p class="sub">People who are not uploaded yet. 5–8 letter names come first. Cards load as you scroll. Each card is the square crop that will be uploaded. An orange badge means no face was found — skip that photo.</p>
   <div id="stats">Loading…</div>
 </header>
 <main id="app"></main>
@@ -119,6 +119,7 @@
       }
       mixed.push(other[i]);
     }
+    mixed.push(...israeli.slice(israeliIndex));
     return mixed;
   }
 

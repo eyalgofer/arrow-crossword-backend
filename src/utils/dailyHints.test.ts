@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { DAILY_HINT_LIMIT, LETTER_HINT_COST, WORD_HINT_COST } from '../constants/daily';
+import {
+  DAILY_HINT_LIMIT,
+  LETTER_HINT_COST,
+  PRO_EXTRA_DAILY_HINTS,
+  WORD_HINT_COST,
+  completionCoinReward,
+  dailyHintLimitFor,
+} from '../constants/daily';
 import { deriveDailyPuzzleStatsFromProgress } from './dailyPuzzleStats';
 import { countsTowardFastestTime, decideHintPurchase } from './dailyHints';
 
@@ -17,7 +24,7 @@ describe('daily hint purchase', () => {
     assert.deepEqual(letter.body, {
       coins: 115,
       hintsUsed: 1,
-      hintsRemaining: 2,
+      hintsRemaining: DAILY_HINT_LIMIT - 1,
       hintLimit: DAILY_HINT_LIMIT,
     });
 
@@ -44,10 +51,31 @@ describe('daily hint purchase', () => {
     if (decision.kind !== 'limit') return;
     assert.deepEqual(decision.body, {
       code: 'daily_hint_limit',
-      hintsUsed: 3,
-      hintLimit: 3,
+      hintsUsed: DAILY_HINT_LIMIT,
+      hintLimit: DAILY_HINT_LIMIT,
       coins: 4,
     });
+  });
+
+  it('lets a subscriber buy past the free cap', () => {
+    const decision = decideHintPurchase({
+      isTodaysDaily: true,
+      hintsUsed: DAILY_HINT_LIMIT,
+      coins: 20,
+      cost: LETTER_HINT_COST,
+      hintLimit: DAILY_HINT_LIMIT + PRO_EXTRA_DAILY_HINTS,
+    });
+    assert.equal(decision.kind, 'purchase');
+  });
+
+  it('caps a finished puzzle at one letter hint and raises the daily cap for Pro', () => {
+    assert.equal(completionCoinReward(50), 5);
+    assert.equal(completionCoinReward(2), 2);
+    assert.equal(completionCoinReward(0), 0);
+    const later = new Date('2026-12-03T00:00:00.000Z');
+    assert.equal(dailyHintLimitFor(null, later), DAILY_HINT_LIMIT);
+    assert.equal(dailyHintLimitFor(new Date('2026-12-04T00:00:00.000Z'), later), DAILY_HINT_LIMIT + PRO_EXTRA_DAILY_HINTS);
+    assert.equal(dailyHintLimitFor(new Date('2026-12-01T00:00:00.000Z'), later), DAILY_HINT_LIMIT);
   });
 
   it('does not consume a hint when the balance is too low', () => {

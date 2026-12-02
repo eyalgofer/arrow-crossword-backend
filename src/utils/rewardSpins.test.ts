@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   REWARD_SPIN_CREATE_LIMIT,
+  REWARD_SPIN_DAILY_CLAIM_LIMIT,
   REWARD_SPIN_TTL_MS,
   REWARD_SPIN_WHEEL_FACE,
 } from '../constants/rewardSpins';
 import {
   isRewardSpinCreateRateLimited,
+  isRewardSpinDailyClaimed,
   isRewardSpinExpired,
   pickRewardSpinSlice,
   rewardSpinCreateWindowStart,
@@ -14,29 +16,20 @@ import {
 } from './rewardSpins';
 
 describe('reward spin wheel', () => {
-  it('matches the 12-slice face order from 12 o\'clock', () => {
+  it('matches the 12-slice face, mostly 50 to 300', () => {
     assert.deepEqual([...REWARD_SPIN_WHEEL_FACE], [
-      100, 200, 300, 100, 500, 200, 300, 100, 500, 200, 1000, 300,
+      50, 100, 100, 50, 200, 200, 500, 50, 100, 100, 200, 300,
     ]);
-  });
-
-  it('encodes starting weights via face multiplicity', () => {
-    const counts = new Map<number, number>();
-    for (const amount of REWARD_SPIN_WHEEL_FACE) {
-      counts.set(amount, (counts.get(amount) ?? 0) + 1);
-    }
-    assert.deepEqual(Object.fromEntries(counts), {
-      100: 3,
-      200: 3,
-      300: 3,
-      500: 2,
-      1000: 1,
-    });
   });
 
   it('picks amount from the chosen slice only', () => {
     const picked = pickRewardSpinSlice(REWARD_SPIN_WHEEL_FACE, () => 10);
-    assert.deepEqual(picked, { sliceIndex: 10, amount: 1000 });
+    assert.deepEqual(picked, { sliceIndex: 10, amount: 200 });
+  });
+
+  it('allows one claimed spin per day', () => {
+    assert.equal(isRewardSpinDailyClaimed(REWARD_SPIN_DAILY_CLAIM_LIMIT - 1), false);
+    assert.equal(isRewardSpinDailyClaimed(REWARD_SPIN_DAILY_CLAIM_LIMIT), true);
   });
 
   it('rejects an out-of-range picker', () => {

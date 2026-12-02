@@ -465,8 +465,10 @@ const main = async () => {
       return n < 5 || n > 8;
     });
     const needImages = COUNT * TARGET_IMAGES;
+    // A batch that already has enough 5–8 letter photos should not be padded
+    // with 9-letter names. Those cannot sit in a photo slot and starve the fill.
     const catalog =
-      preferred.length >= Math.max(12, needImages - 8)
+      preferred.length >= needImages
         ? preferred
         : [...preferred, ...rest];
 

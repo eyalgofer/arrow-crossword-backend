@@ -3,6 +3,7 @@ import { User } from '../models/User';
 import { Puzzle } from '../models/Puzzle';
 import { UserPuzzleProgress } from '../models/UserPuzzleProgress';
 import { isTodaysDailyPuzzle } from '../utils/dailyPuzzleUtils';
+import { dailyHintLimitFor } from '../constants/daily';
 import { decideHintPurchase } from '../utils/dailyHints';
 
 function isDuplicateKey(error: unknown): boolean {
@@ -50,6 +51,7 @@ export async function purchasePuzzleHint(args: {
             hintsUsed: progress?.hintsUsed ?? 0,
             coins: user.coins,
             cost: args.cost,
+            hintLimit: dailyHintLimitFor(user.proUntil),
           });
 
           if (decision.kind === 'limit') {

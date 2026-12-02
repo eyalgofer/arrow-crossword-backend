@@ -1008,5 +1008,20 @@
     "clueId": "img_1501",
     "candidateId": "img_1501:39843079",
     "approvedAt": "2026-11-23T11:30:34.045Z"
+  },
+  {
+    "clueId": "img_1601",
+    "candidateId": "img_1601:16412797",
+    "approvedAt": "2026-12-01T15:48:21.208Z"
+  },
+  {
+    "clueId": "img_1680",
+    "candidateId": "img_1680:8626955",
+    "approvedAt": "2026-12-01T15:48:43.847Z"
+  },
+  {
+    "clueId": "img_1606",
+    "candidateId": "img_1606:11600061",
+    "approvedAt": "2026-12-01T15:51:38.271Z"
   }
 ]

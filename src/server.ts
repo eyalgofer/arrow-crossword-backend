@@ -16,6 +16,7 @@ import groupRoutes from './routes/groups';
 import lobbyRoutes from './routes/lobbies';
 import matchmakingRoutes from './routes/matchmaking';
 import rewardSpinRoutes from './routes/rewardSpins';
+import revenueCatRoutes from './routes/revenuecat';
 import wordRoutes from './routes/words';
 import { setupSocketHandlers } from './sockets/gameHandler';
 import { startMatchTimeoutJob } from './jobs/matchTimeoutJob';
@@ -164,6 +165,7 @@ app.use('/api/groups', groupRoutes);
 app.use('/api/lobbies', lobbyRoutes);
 app.use('/api/matchmaking', matchmakingRoutes);
 app.use('/api/reward-spins', rewardSpinRoutes);
+app.use('/api/revenuecat', revenueCatRoutes);
 app.use('/api/words', wordRoutes);
 
 // 404 handler for API routes - must be before errorHandler

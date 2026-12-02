@@ -45,6 +45,7 @@ async function loadCandidateGroups(): Promise<CandidateGroup[]> {
     path.join(pipelineRoot, "data/candidates.json"),
     path.join(pipelineRoot, "data/candidates_v2.json"),
     path.join(pipelineRoot, "data/candidates_israeli.json"),
+    path.join(pipelineRoot, "data/candidates_pool.json"),
   ];
   const byId = new Map<string, CandidateGroup>();
   for (const p of paths) {

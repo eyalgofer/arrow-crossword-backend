@@ -36,16 +36,22 @@ export function decideHintPurchase(args: {
   hintsUsed: number;
   coins: number;
   cost: number;
+  /** Subscriber limit when higher than the free daily cap. */
+  hintLimit?: number;
 }): HintPurchaseDecision {
   const hintsUsed = Math.max(0, Math.floor(args.hintsUsed) || 0);
+  const hintLimit =
+    typeof args.hintLimit === 'number' && args.hintLimit > 0
+      ? Math.floor(args.hintLimit)
+      : DAILY_HINT_LIMIT;
 
-  if (args.isTodaysDaily && hintsUsed >= DAILY_HINT_LIMIT) {
+  if (args.isTodaysDaily && hintsUsed >= hintLimit) {
     return {
       kind: 'limit',
       body: {
         code: 'daily_hint_limit',
         hintsUsed,
-        hintLimit: DAILY_HINT_LIMIT,
+        hintLimit,
         coins: args.coins,
       },
     };
@@ -75,8 +81,8 @@ export function decideHintPurchase(args: {
     body: {
       coins: nextCoins,
       hintsUsed: nextHintsUsed,
-      hintsRemaining: DAILY_HINT_LIMIT - nextHintsUsed,
-      hintLimit: DAILY_HINT_LIMIT,
+      hintsRemaining: hintLimit - nextHintsUsed,
+      hintLimit,
     },
   };
 }

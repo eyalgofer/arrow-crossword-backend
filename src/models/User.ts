@@ -16,6 +16,8 @@ export interface IUser extends Document {
   /** Anonymous device account with no personal information. */
   isGuest: boolean;
   coins: number;
+  /** Active Pro subscription until this instant. Null when the player is not subscribed. */
+  proUntil?: Date | null;
   stats: UserStats;
   dailyPuzzleStats: DailyPuzzleStats;
   preferences: {
@@ -62,6 +64,10 @@ const userSchema = new Schema<IUser>({
   coins: {
     type: Number,
     default: 60
+  },
+  proUntil: {
+    type: Date,
+    default: null
   },
   stats: {
     totalGames: { type: Number, default: 0 },

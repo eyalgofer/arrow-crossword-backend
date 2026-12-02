@@ -22,7 +22,7 @@ import {
 import { countsTowardFastestTime } from '../utils/dailyHints';
 import { buildPuzzlePreview, FAV_PICK_ACCENTS, PREVIEW_PUZZLE_SELECT, toCardDifficulty } from '../utils/puzzlePreview';
 import { attachOpenerClueIds } from '../services/packageCatalog';
-import { DAILY_HINT_LIMIT, FIRST_DAILY_SOLVER_BONUS, dailyHintCost } from '../constants/daily';
+import { FIRST_DAILY_SOLVER_BONUS, completionCoinReward, dailyHintCost, dailyHintLimitFor } from '../constants/daily';
 import { purchasePuzzleHint } from '../services/dailyHints';
 import { buildDailyResult, maybeClaimOvernightFastest } from '../services/dailyResult';
 import { loadDailyProfilePlacements } from '../services/dailyProfileStats';
@@ -617,6 +617,7 @@ export const getPuzzle = async (req: AuthRequest, res: Response) => {
 
     const data = puzzle.toObject();
         data.puzzleItems = (data.puzzleItems || []).map(item => withoutSingleWordEnumeration(item));
+    data.coinReward = completionCoinReward(data.coinReward);
     res.json({ puzzle: data });
   } catch (error) {
     console.error('Get puzzle error:', error);
@@ -711,7 +712,7 @@ export const saveProgress = async (req: AuthRequest, res: Response) => {
       return res.status(500).json({ error: 'Failed to save progress' });
     }
 
-    const hintLimit = (await isTodaysDailyPuzzle(puzzleId)) ? DAILY_HINT_LIMIT : null;
+    const hintLimit = (await isTodaysDailyPuzzle(puzzleId)) ? dailyHintLimitFor(user.proUntil) : null;
     const hintsUsed = progress.hintsUsed ?? 0;
     invalidateUserProgress(user._id);
     if (
@@ -769,7 +770,7 @@ export const getProgress = async (req: AuthRequest, res: Response) => {
     });
 
     const starterIds = await starterClueIdsForPuzzle(puzzle);
-    const hintLimit = (await isTodaysDailyPuzzle(puzzleId)) ? DAILY_HINT_LIMIT : null;
+    const hintLimit = (await isTodaysDailyPuzzle(puzzleId)) ? dailyHintLimitFor(user.proUntil) : null;
     const hintsUsed = progress?.hintsUsed ?? 0;
 
     if (!progress) {
@@ -985,7 +986,7 @@ export const completePuzzle = async (req: AuthRequest, res: Response) => {
       return res.status(500).json({ error: 'Failed to complete puzzle' });
     }
 
-    coinsAwarded = puzzle.coinReward;
+    coinsAwarded = completionCoinReward(puzzle.coinReward);
     user.coins += coinsAwarded;
     user.stats.totalGames += 1;
     user.stats.totalTime += completionTime;
@@ -1134,7 +1135,8 @@ export const deleteProgress = async (req: AuthRequest, res: Response) => {
 /**
  * POST /api/puzzles/:puzzleId/hints
  * Buy one letter (5) or word (25) hint.
- * Today's daily allows 3 successful purchases; coins and hintsUsed commit together.
+ * Today's daily allows a capped number of purchases; coins and hintsUsed commit together.
+ * An active Pro subscription raises that cap.
  */
 export const purchaseHint = async (req: AuthRequest, res: Response) => {
   try {

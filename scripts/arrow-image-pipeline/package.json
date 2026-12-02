@@ -6,6 +6,7 @@
   "scripts": {
     "discover": "tsx src/discover.ts",
     "serve": "tsx src/server.ts",
+    "refresh:pool": "tsx src/refresh-pool.ts",
     "process": "tsx src/process-approved.ts",
     "validate": "tsx src/validate.ts",
     "test": "tsx --test src/crop.test.ts"

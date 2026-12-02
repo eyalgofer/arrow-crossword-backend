@@ -8,6 +8,7 @@ import { GridState } from './grid-state';
 import { getSlotCells } from './direction-utils';
 import { normalizeWord, validateWordBoundaries } from './validation-utils';
 import { getClueProvider, ClueProvider } from '../core/clueProvider';
+import { COMPLETION_COIN_CAP } from '../../constants/daily';
 
 const MAX_CLUE_LENGTH_BY_LANG: Record<string, number> = {
   he: 28,
@@ -332,7 +333,7 @@ export function generatePuzzleFromGrid(
     grid: { rows: template.rows, cols: template.cols },
     puzzleItems,
     estimatedTime: puzzleItems.length * 20,
-    coinReward: Math.ceil(puzzleItems.length / 4),
+    coinReward: Math.min(COMPLETION_COIN_CAP, Math.ceil(puzzleItems.length / 4)),
     metadata: {
       templateId: template.id,
       generationMethod: 'algorithmic',

@@ -13,7 +13,7 @@ app.use(express.json({ limit: "1mb" }));
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(__dirname, "../public");
-const candidatesPath = path.join(pipelineRoot, "data/candidates_israeli.json");
+const candidatesPath = path.join(pipelineRoot, "data/candidates_pool.json");
 const approvalsPath = path.join(pipelineRoot, "data/approvals_v2.json");
 const legacyApprovalsPath = path.join(pipelineRoot, "data/approvals.json");
 const processedCatalogPath = path.join(pipelineRoot, "data/processed-catalog.json");

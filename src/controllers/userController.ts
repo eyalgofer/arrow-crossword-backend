@@ -1,4 +1,6 @@
 import { Response } from 'express';
+import { grantAdCoins } from '../services/adGrants';
+import { refreshProFromRevenueCat } from '../services/subscription';
 import { User } from '../models/User';
 import { UserIdea, SUGGESTION_MAX_LENGTH } from '../models/UserIdea';
 import { Invite, InviteStatus } from '../models/Invite';
@@ -130,6 +132,30 @@ export const addCoins = async (req: AuthRequest, res: Response) => {
   } catch (error) {
     console.error('Add coins error:', error);
     res.status(500).json({ error: 'Failed to add coins' });
+  }
+};
+
+export const grantRewardedAd = async (req: AuthRequest, res: Response) => {
+  try {
+    const result = await grantAdCoins({
+      firebaseUid: req.user!.uid,
+      purpose: req.body?.purpose,
+      stake: req.body?.stake,
+    });
+    return res.status(result.status).json(result.body);
+  } catch (error) {
+    console.error('Ad grant error:', error);
+    return res.status(500).json({ error: 'Failed to grant ad coins' });
+  }
+};
+
+export const refreshSubscription = async (req: AuthRequest, res: Response) => {
+  try {
+    const result = await refreshProFromRevenueCat(req.user!.uid);
+    return res.status(result.status).json(result.body);
+  } catch (error) {
+    console.error('Subscription refresh error:', error);
+    return res.status(500).json({ error: 'Failed to refresh subscription' });
   }
 };
 

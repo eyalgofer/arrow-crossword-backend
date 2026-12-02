@@ -3182,5 +3182,29 @@
     "type": "person",
     "subject": "Dudu Aharon",
     "letterLength": 9
+  },
+  {
+    "id": "img_1601",
+    "answer": "מתי כספי",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1601-matti-caspi.jpg",
+    "type": "person",
+    "subject": "Matti Caspi",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1680",
+    "answer": "מוריניו",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1680-jose-mourinho.jpg",
+    "type": "person",
+    "subject": "Jose Mourinho",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1606",
+    "answer": "יוני רכטר",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1606-yoni-rechter.jpg",
+    "type": "person",
+    "subject": "Yoni Rechter",
+    "letterLength": 8
   }
 ]
