@@ -24,157 +24,168 @@ type Named = { id?: string; subject?: string; answer?: string; answer_hebrew?: s
 
 /**
  * subject|answer_hebrew|category|country
- * Household names whose Hebrew spelling is 5–8 letters and has no geresh.
+ * People who are in the public eye now. Hebrew answers are 5–8 letters
+ * and have no geresh, so they can sit in a daily photo slot.
  */
 const ROWS = `
-Omer Adam|עומר אדם|music|Israel
-Eden Hason|עדן חסון|music|Israel
-Noa Kirel|נועה קירל|music|Israel
-Anna Zak|אנה זק|music|Israel
-Sarit Hadad|שרית חדד|music|Israel
-Aviv Geffen|אביב גפן|music|Israel
-Shlomo Artzi|שלמה ארצי|music|Israel
-Matti Caspi|מתי כספי|music|Israel
-Shalom Hanoch|שלום חנוך|music|Israel
-Ivri Lider|עברי לידר|music|Israel
-Keren Peles|קרן פלס|music|Israel
-Berry Sakharof|ברי סחרוף|music|Israel
-Etti Ankri|אתי אנקרי|music|Israel
-Dana Berger|דנה ברגר|music|Israel
-Arik Sinai|אריק סיני|music|Israel
-Arik Lavi|אריק לביא|music|Israel
-Yoni Rechter|יוני רכטר|music|Israel
-Shem Tov Levi|שם טוב לוי|music|Israel
-Peer Tasi|פאר טסי|music|Israel
-Kobi Peretz|קובי פרץ|music|Israel
-Static|סטטיק|music|Israel
-Margol|מרגול|music|Israel
-Ofra Haza|עופרה חזה|music|Israel
-Izhar Cohen|יזהר כהן|music|Israel
-Shashi Keshet|ששי קשת|music|Israel
-Zvika Pik|צביקה פיק|music|Israel
-Danny Robas|דני רובס|music|Israel
-Mazi Cohen|מזי כהן|music|Israel
-Gabi Shoshan|גבי שושן|music|Israel
-Meni Peer|מני פאר|television|Israel
-Hanna Laszlo|חנה לסלאו|actors|Israel
-Tiki Dayan|תיקי דיין|actors|Israel
-Sandra Sade|סנדרה שדה|actors|Israel
-Yossi Banai|יוסי בנאי|actors|Israel
-Uri Zohar|אורי זוהר|actors|Israel
-Yigal Bashan|יגאל בשן|music|Israel
-Ze'ev Revach|זאב רווח|actors|Israel
-Assi Dayan|אסי דיין|actors|Israel
-Tzipi Shavit|ציפי שביט|actors|Israel
-Dov Navon|דב נבון|actors|Israel
-Keren Mor|קרן מור|actors|Israel
-Assi Cohen|אסי כהן|comedy|Israel
-Adir Miller|אדיר מילר|comedy|Israel
-Yehuda Levi|יהודה לוי|actors|Israel
-Aviv Alush|אביב אלוש|actors|Israel
-Tzahi Halevi|צחי הלוי|actors|Israel
-Naama Caspi|נעמה כספי|actors|Israel
-Shani Cohen|שני כהן|actors|Israel
-Tom Avni|תום אבני|actors|Israel
-Oz Zehavi|עוז זהבי|actors|Israel
-Magi Azarzar|מגי אזרזר|actors|Israel
-Tzahi Grad|צחי גראד|actors|Israel
-Alma Zak|עלמה זק|actors|Israel
-Daniel Gal|דניאל גל|actors|Israel
-Oshri Cohen|אושרי כהן|actors|Israel
-Bar Refaeli|בר רפאלי|television|Israel
-Danny Bassan|דני בסן|music|Israel
-Erez Tal|ארז טל|television|Israel
-Guy Pines|גיא פינס|television|Israel
-Kobi Meidan|קובי מידן|television|Israel
-Amit Segal|עמית סגל|television|Israel
-Ben Caspit|בן כספית|television|Israel
-Dana Weiss|דנה וייס|television|Israel
-Ehud Yaari|אהוד יערי|television|Israel
-Rafi Reshef|רפי רשף|television|Israel
-Dudu Topaz|דודו טופז|television|Israel
-Dan Shilon|דן שילון|television|Israel
-Geula Even|גאולה אבן|television|Israel
-Tam Aharon|תם אהרון|television|Israel
-Sharon Gal|שרון גל|television|Israel
-Yinon Magal|ינון מגל|television|Israel
-Guy Lerer|גיא לרר|television|Israel
-Hanoch Daum|חנוך דאום|television|Israel
-Reshef Levi|רשף לוי|comedy|Israel
-Asaf Harel|אסף הראל|comedy|Israel
-Haim Yavin|חיים יבין|television|Israel
-Yaacov Agam|יעקב אגם|art|Israel
-Meir Shalev|מאיר שלו|literature|Israel
-Etgar Keret|אתגר קרת|literature|Israel
-Sami Michael|סמי מיכאל|literature|Israel
-Yair Lapid|יאיר לפיד|politics|Israel
-Benny Gantz|בני גנץ|politics|Israel
-Ayelet Shaked|איילת שקד|politics|Israel
-Naftali Bennett|נפתלי בנט|politics|Israel
-Tzipi Livni|ציפי לבני|politics|Israel
-Ehud Barak|אהוד ברק|politics|Israel
-Moshe Dayan|משה דיין|politics|Israel
-Shimon Peres|שמעון פרס|politics|Israel
-Menachem Begin|מנחם בגין|politics|Israel
-Yitzhak Shamir|יצחק שמיר|politics|Israel
-Miri Regev|מירי רגב|politics|Israel
-Gideon Saar|גדעון סער|politics|Israel
-Yariv Levin|יריב לוין|politics|Israel
-Zeev Elkin|זאב אלקין|politics|Israel
-David Amsalem|דוד אמסלם|politics|Israel
-Yoaz Hendel|יועז הנדל|politics|Israel
-Matan Kahana|מתן כהנא|politics|Israel
-Moshe Yaalon|משה יעלון|politics|Israel
-Shaul Mofaz|שאול מופז|politics|Israel
-Dan Halutz|דן חלוץ|politics|Israel
-Herzi Halevi|הרצי הלוי|politics|Israel
-Yoav Gallant|יואב גלנט|politics|Israel
-Deni Avdija|דני אבדיה|basketball|Israel
-Omri Casspi|עמרי כספי|basketball|Israel
-Tamir Blatt|תמיר בלאט|basketball|Israel
-Nadav Henefeld|נדב הנפלד|basketball|Israel
-Beram Kayal|בירם כיאל|football|Israel
-Abbas Suan|עבאס סואן|football|Israel
-Gal Alberman|גל אלברמן|football|Israel
-Barak Bachar|ברק בכר|football|Israel
-Eli Dasa|אלי דסה|football|Israel
-Eitan Tibi|איתן טיבי|football|Israel
-Sharan Yeini|שרן ייני|football|Israel
-Ronen Harazi|רונן חרזי|football|Israel
-Tal Ben Haim|טל בן חיים|football|Israel
-Ben Sahar|בן שהר|football|Israel
-Yael Arad|יעל ארד|olympics|Israel
-Rihanna|ריהאנה|music|Barbados
-Beyonce|ביונסה|music|USA
-Madonna|מדונה|music|USA
-Elvis Presley|אלביס|music|USA
-Prince|פרינס|music|USA
-Sting|סטינג|music|UK
-Eminem|אמינם|music|USA
-Drake|דרייק|music|Canada
-Ed Sheeran|אד שירן|music|UK
-Kanye West|קניה ווסט|music|USA
-Snoop Dogg|סנופ דוג|music|USA
-Dua Lipa|דואה ליפה|music|UK
-Katy Perry|קייטי פרי|music|USA
-Mariah Carey|מריה קארי|music|USA
-Celine Dion|סלין דיון|music|Canada
-Shakira|שאקירה|music|Colombia
-Ronaldo|רונאלדו|football|Portugal
-Neymar|ניימאר|football|Brazil
-Karim Benzema|בנזמה|football|France
-Kylian Mbappe|אמבפה|football|France
-Erling Haaland|האלנד|football|Norway
-Luka Modric|מודריץ|football|Croatia
-Zlatan Ibrahimovic|זלאטן|football|Sweden
-Zinedine Zidane|זידאן|football|France
-Jose Mourinho|מוריניו|football|Portugal
-Carlo Ancelotti|אנצלוטי|football|Italy
-Alex Ferguson|פרגוסון|football|UK
-LeBron James|לברון|basketball|USA
-Kevin Durant|דוראנט|basketball|USA
-Larry Bird|לארי בירד|basketball|USA
-Stephen Curry|סטף קרי|basketball|USA
+Odia|אודיה|music|Israel
+Narkis|נרקיס|music|Israel
+Osher Cohen|אושר כהן|music|Israel
+Ella Lee Lahav|אלה לי להב|music|Israel
+Adi Bity|עדי ביטי|music|Israel
+Yuval Dayan|יובל דיין|music|Israel
+Nathan Goshen|נתן גושן|music|Israel
+Aharon Razel|אהרן רזאל|music|Israel
+Akiva Turgeman|עקיבא|music|Israel
+Ishay Levi|ישי לוי|music|Israel
+Maor Cohen|מאור כהן|music|Israel
+Arkadi Duchin|דוכין|music|Israel
+Alon Oleartchik|אולארציק|music|Israel
+Danny Sanderson|סנדרסון|music|Israel
+Maayan Adam|מעיין אדם|television|Israel
+Tzvika Hadar|צביקה הדר|television|Israel
+Shahar Hasson|שחר חסון|comedy|Israel
+Yuval Semo|יובל סמו|comedy|Israel
+Guy Zohar|גיא זהר|television|Israel
+Ohad Hamo|אוהד חמו|television|Israel
+Nadav Eyal|נדב איל|television|Israel
+Moav Vardi|מואב ורדי|television|Israel
+Yair Sherki|יאיר שרקי|television|Israel
+Bar Shem Ur|בר שם אור|television|Israel
+Maya Dagan|מאיה דגן|actors|Israel
+Dudu Erez|דודו ארז|comedy|Israel
+Aki Avni|אקי אבני|actors|Israel
+Lucy Ayoub|לוסי איוב|television|Israel
+Dana Frider|דנה פרידר|television|Israel
+Keren Neubach|קרן נויבך|television|Israel
+Amos Harel|עמוס הראל|television|Israel
+Nahum Barnea|נחום ברנע|television|Israel
+Udi Segal|אודי סגל|television|Israel
+Aryeh Golan|אריה גולן|television|Israel
+Dani Kushmaro|קושמרו|television|Israel
+Haim Levinson|לוינסון|television|Israel
+Raviv Drucker|דרוקר|television|Israel
+Guy Peleg|גיא פלג|television|Israel
+Ayala Hasson|אילה חסון|television|Israel
+Akiva Novick|נוביק|television|Israel
+Lior Schleien|שליין|comedy|Israel
+Shalom Assayag|אסייג|comedy|Israel
+Israel Katorza|קטורזה|comedy|Israel
+Agam Buhbut|בוחבוט|actors|Israel
+Neta Elhamister|אלחמיסטר|television|Israel
+Adi Ashkenazi|אשכנזי|comedy|Israel
+Miki Geva|מיקי גבע|comedy|Israel
+Yochai Sponder|ספונדר|comedy|Israel
+Guy Hochman|גיא הוכמן|comedy|Israel
+Jonathan Roshfeld|רושפלד|television|Israel
+Yuval Scharf|יובל שרף|actors|Israel
+Dana Ivgy|דנה איבגי|actors|Israel
+Riki Blich|ריקי בליך|actors|Israel
+Nelli Tagar|נלי תגר|actors|Israel
+Yael Sharoni|יעל שרוני|actors|Israel
+Chen Liberman|חן ליברמן|television|Israel
+Rina Matzliah|מצליח|television|Israel
+Amnon Abramovich|אברמוביץ|television|Israel
+Shlomo Baraba|בראבא|actors|Israel
+Ido Rosenblum|רוזנבלום|comedy|Israel
+Dor Peretz|דור פרץ|football|Israel
+Tomer Hemed|תומר חמד|football|Israel
+Dia Saba|דיא סבע|football|Israel
+Tai Baribo|תאי בריבו|football|Israel
+Liel Abada|ליאל עבדה|football|Israel
+Daniel Peretz|דניאל פרץ|football|Israel
+Sapir Berman|ספיר ברמן|football|Israel
+Yarden Shua|ירדן שועה|football|Israel
+Eden Kartsev|עדן קרצב|football|Israel
+Dean David|דין דוד|football|Israel
+Neta Lavi|נטע לביא|football|Israel
+Alon Hazan|אלון חזן|football|Israel
+Munas Dabbur|דאבור|football|Israel
+Omer Atzili|אצילי|football|Israel
+Dor Turgeman|תורגמן|football|Israel
+Osher Davida|דוידה|football|Israel
+Bibras Natkho|ביברס|football|Israel
+Shon Weissman|וייסמן|football|Israel
+Anan Khalaili|חלאילי|football|Israel
+Elyaniv Barda|אליניב|football|Israel
+Lior Refaelov|רפאלוב|football|Israel
+Dor Micha|דור מיכה|football|Israel
+Tomer Ginat|תומר גינת|basketball|Israel
+Jake Cohen|גייק כהן|basketball|Israel
+Artem Dolgopyat|ארטיום|olympics|Israel
+Tom Reuveny|ראובני|olympics|Israel
+Golan Pollack|גולן פולק|olympics|Israel
+Tal Flicker|טל פליקר|olympics|Israel
+Yarden Gerbi|ירדן גרבי|olympics|Israel
+Maru Teferi|מארו טפרי|olympics|Israel
+Gilad Kariv|גלעד קריב|politics|Israel
+Merav Cohen|מרב כהן|politics|Israel
+Ram Ben Barak|רם בן ברק|politics|Israel
+Yoav Kisch|יואב קיש|politics|Israel
+Israel Katz|ישראל כץ|politics|Israel
+Nir Barkat|ניר ברקת|politics|Israel
+May Golan|מאי גולן|politics|Israel
+Almog Cohen|אלמוג כהן|politics|Israel
+Shlomo Karhi|שלמה קרעי|politics|Israel
+Avi Maoz|אבי מעוז|politics|Israel
+Moshe Arbel|משה ארבל|politics|Israel
+Yaakov Margi|יעקב מרגי|politics|Israel
+Meir Cohen|מאיר כהן|politics|Israel
+Ofer Cassif|עופר כסיף|politics|Israel
+Ron Katz|רון כץ|politics|Israel
+Moshe Gafni|משה גפני|politics|Israel
+Aryeh Deri|אריה דרעי|politics|Israel
+Uri Maklev|אורי מקלב|politics|Israel
+Meir Porush|מאיר פרוש|politics|Israel
+Keti Shitrit|קטי שטרית|politics|Israel
+Eti Atiya|אתי עטיה|politics|Israel
+Eli Dallal|אלי דלל|politics|Israel
+Dan Illouz|דן אילוז|politics|Israel
+Amit Halevi|עמית הלוי|politics|Israel
+Moshe Saada|משה סעדה|politics|Israel
+Eyal Zamir|אייל זמיר|politics|Israel
+Tomer Bar|תומר בר|politics|Israel
+Ronen Bar|רונן בר|politics|Israel
+David Barnea|דוד ברנע|politics|Israel
+Naama Lazimi|לזימי|politics|Israel
+Tali Gottlieb|גוטליב|politics|Israel
+Chili Tropper|טרופר|politics|Israel
+Cole Palmer|קול פאלמר|football|UK
+Vinicius Junior|ויניסיוס|football|Brazil
+Raphinha|רפיניה|football|Brazil
+Arda Guler|ארדה גולר|football|Turkey
+Lamine Yamal|לאמין|football|Spain
+Alexander Isak|איסאק|football|Sweden
+Viktor Gyokeres|גיוקרש|football|Sweden
+Martin Odegaard|אודגורד|football|Norway
+Jules Kounde|קונדה|football|France
+Aurelien Tchouameni|צואמני|football|France
+Eduardo Camavinga|קמאבינגה|football|France
+Rodrygo|רודריגו|football|Brazil
+Dani Olmo|אולמו|football|Spain
+Ollie Watkins|וטקינס|football|UK
+Endrick|אנדריק|football|Brazil
+Casemiro|קאסמירו|football|Brazil
+Anthony Edwards|אדוארדס|basketball|USA
+Caitlin Clark|קלארק|basketball|USA
+Jalen Brunson|ברנסון|basketball|USA
+Tyrese Haliburton|הליברטון|basketball|USA
+Rory McIlroy|מקילרוי|golf|UK
+Oscar Piastri|פיאסטרי|racing|Australia
+Elena Rybakina|ריבקינה|tennis|Kazakhstan
+Leon Marchand|מרשאן|olympics|France
+Jungkook|גונגקוק|music|South Korea
+Hozier|הוזייר|music|Ireland
+Troye Sivan|טרוי סיון|music|Australia
+Tate McRae|טייט מקיי|music|Canada
+Cynthia Erivo|סינתיה|actors|UK
+Demi Moore|דמי מור|actors|USA
+Robert Downey|דאוני|actors|USA
+Peter Thiel|פיטר תיל|technology|USA
+Pavel Durov|דורוב|technology|UAE
+Mark Carney|מארק קרני|politics|Canada
+Volodymyr Zelenskyy|זלנסקי|politics|Ukraine
+Javier Milei|מיליי|politics|Argentina
 `.trim();
 
 const dataDir = path.join(pipelineRoot, "data");

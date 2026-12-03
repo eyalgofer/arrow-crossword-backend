@@ -3206,5 +3206,317 @@
     "type": "person",
     "subject": "Yoni Rechter",
     "letterLength": 8
+  },
+  {
+    "id": "img_1607",
+    "answer": "נתן גושן",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1607-nathan-goshen.jpg",
+    "type": "person",
+    "subject": "Nathan Goshen",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1611",
+    "answer": "מאור כהן",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1611-maor-cohen.jpg",
+    "type": "person",
+    "subject": "Maor Cohen",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1613",
+    "answer": "אולארציק",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1613-alon-oleartchik.jpg",
+    "type": "person",
+    "subject": "Alon Oleartchik",
+    "letterLength": 8
+  },
+  {
+    "id": "img_1612",
+    "answer": "דוכין",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1612-arkadi-duchin.jpg",
+    "type": "person",
+    "subject": "Arkadi Duchin",
+    "letterLength": 5
+  },
+  {
+    "id": "img_1623",
+    "answer": "יאיר שרקי",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1623-yair-sherki.jpg",
+    "type": "person",
+    "subject": "Yair Sherki",
+    "letterLength": 8
+  },
+  {
+    "id": "img_1740",
+    "answer": "קלארק",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1740-caitlin-clark.jpg",
+    "type": "person",
+    "subject": "Caitlin Clark",
+    "letterLength": 5
+  },
+  {
+    "id": "img_1615",
+    "answer": "מעיין אדם",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1615-maayan-adam.jpg",
+    "type": "person",
+    "subject": "Maayan Adam",
+    "letterLength": 8
+  },
+  {
+    "id": "img_1629",
+    "answer": "דנה פרידר",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1629-dana-frider.jpg",
+    "type": "person",
+    "subject": "Dana Frider",
+    "letterLength": 8
+  },
+  {
+    "id": "img_1748",
+    "answer": "הוזייר",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1748-hozier.jpg",
+    "type": "person",
+    "subject": "Hozier",
+    "letterLength": 6
+  },
+  {
+    "id": "img_1633",
+    "answer": "אודי סגל",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1633-udi-segal.jpg",
+    "type": "person",
+    "subject": "Udi Segal",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1752",
+    "answer": "דמי מור",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1752-demi-moore.jpg",
+    "type": "person",
+    "subject": "Demi Moore",
+    "letterLength": 6
+  },
+  {
+    "id": "img_1753",
+    "answer": "דאוני",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1753-robert-downey.jpg",
+    "type": "person",
+    "subject": "Robert Downey",
+    "letterLength": 5
+  },
+  {
+    "id": "img_1638",
+    "answer": "גיא פלג",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1638-guy-peleg.jpg",
+    "type": "person",
+    "subject": "Guy Peleg",
+    "letterLength": 6
+  },
+  {
+    "id": "img_1754",
+    "answer": "פיטר תיל",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1754-peter-thiel.jpg",
+    "type": "person",
+    "subject": "Peter Thiel",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1639",
+    "answer": "אילה חסון",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1639-ayala-hasson.jpg",
+    "type": "person",
+    "subject": "Ayala Hasson",
+    "letterLength": 8
+  },
+  {
+    "id": "img_1640",
+    "answer": "נוביק",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1640-akiva-novick.jpg",
+    "type": "person",
+    "subject": "Akiva Novick",
+    "letterLength": 5
+  },
+  {
+    "id": "img_1757",
+    "answer": "זלנסקי",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1757-volodymyr-zelenskyy.jpg",
+    "type": "person",
+    "subject": "Volodymyr Zelenskyy",
+    "letterLength": 6
+  },
+  {
+    "id": "img_1651",
+    "answer": "יובל שרף",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1651-yuval-scharf.jpg",
+    "type": "person",
+    "subject": "Yuval Scharf",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1660",
+    "answer": "רוזנבלום",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1660-ido-rosenblum.jpg",
+    "type": "person",
+    "subject": "Ido Rosenblum",
+    "letterLength": 8
+  },
+  {
+    "id": "img_1747",
+    "answer": "גונגקוק",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1747-jungkook.jpg",
+    "type": "person",
+    "subject": "Jungkook",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1658",
+    "answer": "אברמוביץ",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1658-amnon-abramovich.jpg",
+    "type": "person",
+    "subject": "Amnon Abramovich",
+    "letterLength": 8
+  },
+  {
+    "id": "img_1657",
+    "answer": "מצליח",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1657-rina-matzliah.jpg",
+    "type": "person",
+    "subject": "Rina Matzliah",
+    "letterLength": 5
+  },
+  {
+    "id": "img_1691",
+    "answer": "גלעד קריב",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1691-gilad-kariv.jpg",
+    "type": "person",
+    "subject": "Gilad Kariv",
+    "letterLength": 8
+  },
+  {
+    "id": "img_1692",
+    "answer": "מרב כהן",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1692-merav-cohen.jpg",
+    "type": "person",
+    "subject": "Merav Cohen",
+    "letterLength": 6
+  },
+  {
+    "id": "img_1693",
+    "answer": "רם בן ברק",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1693-ram-ben-barak.jpg",
+    "type": "person",
+    "subject": "Ram Ben Barak",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1694",
+    "answer": "יואב קיש",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1694-yoav-kisch.jpg",
+    "type": "person",
+    "subject": "Yoav Kisch",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1695",
+    "answer": "ישראל כץ",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1695-israel-katz.jpg",
+    "type": "person",
+    "subject": "Israel Katz",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1696",
+    "answer": "ניר ברקת",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1696-nir-barkat.jpg",
+    "type": "person",
+    "subject": "Nir Barkat",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1697",
+    "answer": "מאי גולן",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1697-may-golan.jpg",
+    "type": "person",
+    "subject": "May Golan",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1698",
+    "answer": "אלמוג כהן",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1698-almog-cohen.jpg",
+    "type": "person",
+    "subject": "Almog Cohen",
+    "letterLength": 8
+  },
+  {
+    "id": "img_1699",
+    "answer": "שלמה קרעי",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1699-shlomo-karhi.jpg",
+    "type": "person",
+    "subject": "Shlomo Karhi",
+    "letterLength": 8
+  },
+  {
+    "id": "img_1704",
+    "answer": "עופר כסיף",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1704-ofer-cassif.jpg",
+    "type": "person",
+    "subject": "Ofer Cassif",
+    "letterLength": 8
+  },
+  {
+    "id": "img_1707",
+    "answer": "אריה דרעי",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1707-aryeh-deri.jpg",
+    "type": "person",
+    "subject": "Aryeh Deri",
+    "letterLength": 8
+  },
+  {
+    "id": "img_1711",
+    "answer": "אתי עטיה",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1711-eti-atiya.jpg",
+    "type": "person",
+    "subject": "Eti Atiya",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1718",
+    "answer": "רונן בר",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1718-ronen-bar.jpg",
+    "type": "person",
+    "subject": "Ronen Bar",
+    "letterLength": 6
+  },
+  {
+    "id": "img_1719",
+    "answer": "דוד ברנע",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1719-david-barnea.jpg",
+    "type": "person",
+    "subject": "David Barnea",
+    "letterLength": 7
+  },
+  {
+    "id": "img_1720",
+    "answer": "לזימי",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1720-naama-lazimi.jpg",
+    "type": "person",
+    "subject": "Naama Lazimi",
+    "letterLength": 5
+  },
+  {
+    "id": "img_1721",
+    "answer": "גוטליב",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1721-tali-gottlieb.jpg",
+    "type": "person",
+    "subject": "Tali Gottlieb",
+    "letterLength": 6
+  },
+  {
+    "id": "img_1722",
+    "answer": "טרופר",
+    "imageUrl": "https://arrow-crossword-clue-images.s3.eu-north-1.amazonaws.com/image-clues/person/img_1722-chili-tropper.jpg",
+    "type": "person",
+    "subject": "Chili Tropper",
+    "letterLength": 5
   }
 ]
