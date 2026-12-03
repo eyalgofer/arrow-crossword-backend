@@ -9,13 +9,6 @@ export type AdGrantPurpose = (typeof AD_GRANT_PURPOSES)[number];
 /** Flat coins a hint video pays. One word hint is 25, so 100 is four of them. */
 export const HINT_AD_GRANT = 100;
 
-/** How many rewarded top-ups of each kind a player can take in one Israel day. */
-export const AD_GRANT_DAILY_LIMITS: Record<AdGrantPurpose, number> = {
-  hint: 5,
-  hive: 10,
-  stake: 6,
-};
-
 /** Stakes a video can cover. Friendly (0) is not a top-up. */
 export const AD_GRANT_STAKES = MATCH_STAKES.filter((stake) => stake > 0);
 
@@ -51,8 +44,4 @@ export function adTopUp(args: {
 
   if (coins >= HIVE_WORD_COST) return { ok: false, code: 'already_covered' };
   return { ok: true, grant: HIVE_WORD_COST - coins, target: HIVE_WORD_COST };
-}
-
-export function isAdGrantDailyLimited(grantsToday: number, purpose: AdGrantPurpose): boolean {
-  return grantsToday >= AD_GRANT_DAILY_LIMITS[purpose];
 }

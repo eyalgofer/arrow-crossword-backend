@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { AD_GRANT_DAILY_LIMITS, adTopUp, isAdGrantDailyLimited } from '../constants/adGrants';
+import { adTopUp } from '../constants/adGrants';
 
 describe('rewarded ad top-up', () => {
   it('pays a flat hint-video grant while a word hint is still unaffordable', () => {
@@ -17,11 +17,5 @@ describe('rewarded ad top-up', () => {
       target: 100,
     });
     assert.deepEqual(adTopUp({ purpose: 'stake', coins: 0, stake: 0 }), { ok: false, code: 'bad_stake' });
-  });
-
-  it('stops after the daily cap for that purpose', () => {
-    assert.equal(isAdGrantDailyLimited(AD_GRANT_DAILY_LIMITS.hint - 1, 'hint'), false);
-    assert.equal(isAdGrantDailyLimited(AD_GRANT_DAILY_LIMITS.hint, 'hint'), true);
-    assert.equal(isAdGrantDailyLimited(AD_GRANT_DAILY_LIMITS.stake, 'stake'), true);
   });
 });

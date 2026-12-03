@@ -2,7 +2,6 @@ import { randomInt } from 'crypto';
 import {
   REWARD_SPIN_CREATE_LIMIT,
   REWARD_SPIN_CREATE_WINDOW_MS,
-  REWARD_SPIN_DAILY_CLAIM_LIMIT,
   REWARD_SPIN_TTL_MS,
   REWARD_SPIN_WHEEL_FACE,
   RewardSpinAmount,
@@ -53,11 +52,4 @@ export function isRewardSpinCreateRateLimited(
   limit: number = REWARD_SPIN_CREATE_LIMIT
 ): boolean {
   return createsInWindow >= limit;
-}
-
-export function isRewardSpinDailyClaimed(
-  claimedToday: number,
-  limit: number = REWARD_SPIN_DAILY_CLAIM_LIMIT
-): boolean {
-  return claimedToday >= limit;
 }

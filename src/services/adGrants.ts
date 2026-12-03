@@ -1,4 +1,4 @@
-import { AD_GRANT_PURPOSES, AdGrantPurpose, adTopUp, isAdGrantDailyLimited } from '../constants/adGrants';
+import { AD_GRANT_PURPOSES, AdGrantPurpose, adTopUp } from '../constants/adGrants';
 import { AdCoinGrant } from '../models/AdCoinGrant';
 import { User } from '../models/User';
 import { dailyGameDateString } from '../utils/dailyClock';
@@ -33,21 +33,6 @@ export async function grantAdCoins(args: {
   }
 
   const dayKey = dailyGameDateString();
-  const grantsToday = await AdCoinGrant.countDocuments({
-    userId: user._id,
-    purpose: args.purpose,
-    dayKey,
-  });
-  if (isAdGrantDailyLimited(grantsToday, args.purpose)) {
-    return {
-      status: 429,
-      body: {
-        error: 'Daily ad grant limit reached',
-        code: 'ad_grant_daily_limit',
-        coins: user.coins,
-      },
-    };
-  }
 
   const credited = await User.findOneAndUpdate(
     { _id: user._id, coins: { $lt: topUp.target } },

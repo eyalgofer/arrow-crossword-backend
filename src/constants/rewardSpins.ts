@@ -1,5 +1,4 @@
 /**
- * One rewarded spin a day.
  * Slice order is clockwise from 12 o'clock and matches the wheel the app draws.
  * Slices are 50, 100, 200, or 300.
  */
@@ -16,6 +15,3 @@ export const REWARD_SPIN_TTL_MS = 15 * 60 * 1000;
 export const REWARD_SPIN_CREATE_LIMIT = 20;
 
 export const REWARD_SPIN_CREATE_WINDOW_MS = 60 * 60 * 1000;
-
-/** Claimed spins that pay out inside one Israel day. */
-export const REWARD_SPIN_DAILY_CLAIM_LIMIT = 1;

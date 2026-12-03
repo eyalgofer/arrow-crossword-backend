@@ -2,13 +2,11 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   REWARD_SPIN_CREATE_LIMIT,
-  REWARD_SPIN_DAILY_CLAIM_LIMIT,
   REWARD_SPIN_TTL_MS,
   REWARD_SPIN_WHEEL_FACE,
 } from '../constants/rewardSpins';
 import {
   isRewardSpinCreateRateLimited,
-  isRewardSpinDailyClaimed,
   isRewardSpinExpired,
   pickRewardSpinSlice,
   rewardSpinCreateWindowStart,
@@ -25,11 +23,6 @@ describe('reward spin wheel', () => {
   it('picks amount from the chosen slice only', () => {
     const picked = pickRewardSpinSlice(REWARD_SPIN_WHEEL_FACE, () => 10);
     assert.deepEqual(picked, { sliceIndex: 10, amount: 50 });
-  });
-
-  it('allows one claimed spin per day', () => {
-    assert.equal(isRewardSpinDailyClaimed(REWARD_SPIN_DAILY_CLAIM_LIMIT - 1), false);
-    assert.equal(isRewardSpinDailyClaimed(REWARD_SPIN_DAILY_CLAIM_LIMIT), true);
   });
 
   it('rejects an out-of-range picker', () => {

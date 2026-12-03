@@ -2,10 +2,8 @@ import mongoose from 'mongoose';
 import { REWARD_SPIN_CREATE_LIMIT, REWARD_SPIN_WHEEL_FACE } from '../constants/rewardSpins';
 import { RewardSpin, RewardSpinStatus } from '../models/RewardSpin';
 import { User } from '../models/User';
-import { dailyGameDateString } from '../utils/dailyClock';
 import {
   isRewardSpinCreateRateLimited,
-  isRewardSpinDailyClaimed,
   isRewardSpinExpired,
   pickRewardSpinSlice,
   rewardSpinCreateWindowStart,
@@ -18,10 +16,6 @@ export interface RewardSpinView {
   sliceIndex: number;
   expiresAt: string;
   wheelFace: readonly number[];
-}
-
-function isDuplicateKey(error: unknown): boolean {
-  return typeof error === 'object' && error != null && (error as { code?: number }).code === 11000;
 }
 
 function toSpinView(spin: {
@@ -65,21 +59,6 @@ export async function createRewardSpin(firebaseUid: string): Promise<{ status: n
   const user = await findUserByFirebaseUid(firebaseUid);
   if (!user) {
     return { status: 404, body: { error: 'User not found' } };
-  }
-
-  const claimDay = dailyGameDateString();
-  const claimedToday = await RewardSpin.countDocuments({
-    userId: user._id,
-    claimDay,
-  });
-  if (isRewardSpinDailyClaimed(claimedToday)) {
-    return {
-      status: 429,
-      body: {
-        error: 'Daily reward already claimed',
-        code: 'reward_spin_daily_limit',
-      },
-    };
   }
 
   const windowStart = rewardSpinCreateWindowStart();
@@ -175,20 +154,6 @@ export async function claimRewardSpin(
   }
 
   const now = new Date();
-  const claimDay = dailyGameDateString(now);
-  const claimedToday = await RewardSpin.countDocuments({
-    userId: user._id,
-    claimDay,
-  });
-  if (isRewardSpinDailyClaimed(claimedToday)) {
-    return {
-      status: 429,
-      body: {
-        error: 'Daily reward already claimed',
-        code: 'reward_spin_daily_limit',
-      },
-    };
-  }
 
   const pending = await RewardSpin.findOne({
     _id: spinId,
@@ -235,35 +200,22 @@ export async function claimRewardSpin(
   }
 
   // Atomic claim so double-tap / concurrent claim cannot double-credit.
-  // claimDay is unique per user, so a second payout today fails the index.
-  let claimed;
-  try {
-    claimed = await RewardSpin.findOneAndUpdate(
-      {
-        _id: pending._id,
-        userId: user._id,
-        status: RewardSpinStatus.PENDING,
-        expiresAt: { $gt: now },
+  const claimed = await RewardSpin.findOneAndUpdate(
+    {
+      _id: pending._id,
+      userId: user._id,
+      status: RewardSpinStatus.PENDING,
+      expiresAt: { $gt: now },
+    },
+    {
+      $set: {
+        status: RewardSpinStatus.CLAIMED,
+        claimedAt: now,
+        claimDay: null,
       },
-      {
-        $set: {
-          status: RewardSpinStatus.CLAIMED,
-          claimedAt: now,
-          claimDay,
-        },
-      },
-      { new: true }
-    );
-  } catch (error) {
-    if (!isDuplicateKey(error)) throw error;
-    return {
-      status: 429,
-      body: {
-        error: 'Daily reward already claimed',
-        code: 'reward_spin_daily_limit',
-      },
-    };
-  }
+    },
+    { new: true }
+  );
 
   if (!claimed) {
     return {
@@ -289,7 +241,6 @@ export async function claimRewardSpin(
         $set: {
           status: RewardSpinStatus.PENDING,
           claimedAt: null,
-          claimDay: null,
         },
       }
     );

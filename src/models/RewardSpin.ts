@@ -14,7 +14,7 @@ export interface IRewardSpin extends Document {
   status: RewardSpinStatus;
   expiresAt: Date;
   claimedAt?: Date | null;
-  /** Israel date (YYYY-MM-DD) this spin paid. One paid spin per user per day. */
+  /** Unused. Left so older documents still load. */
   claimDay?: string | null;
   discardedAt?: Date | null;
   createdAt: Date;
@@ -68,10 +68,6 @@ const rewardSpinSchema = new Schema<IRewardSpin>(
 );
 
 rewardSpinSchema.index({ userId: 1, createdAt: -1 });
-rewardSpinSchema.index(
-  { userId: 1, claimDay: 1 },
-  { unique: true, partialFilterExpression: { claimDay: { $type: 'string' } } }
-);
 rewardSpinSchema.index(
   { userId: 1, status: 1 },
   { partialFilterExpression: { status: RewardSpinStatus.PENDING } }
